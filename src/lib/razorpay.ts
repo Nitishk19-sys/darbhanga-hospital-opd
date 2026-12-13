@@ -20,7 +20,13 @@ export function getRazorpayKeySecret(): string {
 export function getRazorpayConfigStatus(): RazorpayConfigStatus {
   const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '';
   const secret = process.env.RAZORPAY_KEY_SECRET || '';
-  const isLiveConfigured = Boolean(keyId && secret && !keyId.includes('xxxxxxxx'));
+  const isLiveConfigured = Boolean(
+    keyId &&
+      secret &&
+      !keyId.includes('xxxxxxxx') &&
+      !keyId.includes('placeholder') &&
+      !secret.includes('placeholder')
+  );
 
   return {
     isLiveConfigured,
